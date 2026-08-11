@@ -1,0 +1,300 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #1d1c21;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: white;
+    font-size: 42px;
+    font-weight: 400;
+    font-style: italic;
+
+    margin-top: 55px;
+    margin-bottom: 50px;
+}
+
+.container {
+    position: relative;
+
+    width: min(90vw, 850px);
+    height: 500px;
+
+    background: #fffafa;
+
+    border-radius: 45px;
+
+    overflow: hidden;
+}
+
+/* ---------------- Character ---------------- */
+
+.character {
+    position: absolute;
+
+    left: 75px;
+    bottom: 75px;
+
+    width: 130px;
+    height: 170px;
+
+    z-index: 10;
+}
+
+/* Head */
+
+.face {
+    position: absolute;
+
+    left: 20px;
+    top: 0;
+
+    width: 90px;
+    height: 90px;
+
+    border: 3px solid #222;
+    border-radius: 50%;
+
+    background: #fff;
+}
+
+.eye {
+    position: absolute;
+
+    top: 40px;
+
+    width: 7px;
+    height: 7px;
+
+    background: #222;
+    border-radius: 50%;
+}
+
+.eye.left {
+    left: 28px;
+}
+
+.eye.right {
+    right: 28px;
+}
+
+.mouth {
+    position: absolute;
+
+    left: 36px;
+    top: 43px;
+
+    font-size: 20px;
+}
+
+.cheek {
+    position: absolute;
+
+    top: 51px;
+
+    color: #ff9da9;
+}
+
+.left-cheek {
+    left: 17px;
+}
+
+.right-cheek {
+    right: 17px;
+}
+
+/* Body */
+
+.body {
+    position: absolute;
+
+    left: 34px;
+    top: 80px;
+
+    width: 62px;
+    height: 90px;
+
+    background: white;
+
+    border-left: 3px solid #222;
+    border-right: 3px solid #222;
+    border-bottom: 3px solid #222;
+
+    border-radius: 20px 20px 15px 15px;
+}
+
+/* Arm pointing to heart */
+
+.arm {
+    position: absolute;
+
+    left: 80px;
+    top: 75px;
+
+    width: 65px;
+    height: 20px;
+
+    border-top: 3px solid #222;
+
+    transform: rotate(-28deg);
+    transform-origin: left center;
+}
+
+.arm::after {
+    content: "";
+
+    position: absolute;
+
+    right: -5px;
+    top: -7px;
+
+    width: 20px;
+    height: 20px;
+
+    border-top: 3px solid #222;
+    border-right: 3px solid #222;
+
+    transform: rotate(45deg);
+}
+
+.arm span {
+    position: absolute;
+
+    right: -18px;
+    top: -25px;
+
+    color: #ff9da9;
+    font-size: 25px;
+}
+
+/* ---------------- Heart ---------------- */
+
+#heart {
+    position: absolute;
+
+    left: 48%;
+    top: 80px;
+
+    width: 350px;
+    height: 280px;
+
+    transform: translateX(-50%);
+}
+
+.heart-item {
+    position: absolute;
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #c90038;
+
+    font-size: 25px;
+
+    opacity: 0;
+
+    transform: scale(0);
+
+    animation: appear 0.35s ease forwards;
+}
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    70% {
+        transform: scale(1.25);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ---------------- Message ---------------- */
+
+#message {
+    position: absolute;
+
+    left: 50%;
+    bottom: 65px;
+
+    transform: translateX(-50%);
+
+    color: #d8d1d1;
+
+    font-size: 35px;
+
+    opacity: 0;
+
+    animation: message 1.5s ease forwards;
+    animation-delay: 5s;
+}
+
+@keyframes message {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ---------------- Mobile ---------------- */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 32px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+
+    .container {
+        height: 420px;
+    }
+
+    .character {
+        left: 20px;
+        bottom: 55px;
+
+        transform: scale(0.8);
+        transform-origin: bottom left;
+    }
+
+    #heart {
+        left: 58%;
+        top: 70px;
+
+        transform: translateX(-50%) scale(0.75);
+        transform-origin: top center;
+    }
+
+    #message {
+        font-size: 26px;
+        bottom: 35px;
+    }
+
+    
+}
